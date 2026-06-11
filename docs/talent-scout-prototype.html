@@ -6,7 +6,7 @@
   <title>Talent Scout Prototype</title>
   <style>
     :root {
-      --ink: #161a15;
+      --ink: #171b16;
       --muted: #657067;
       --paper: #fffaf0;
       --panel: #fffff8;
@@ -15,6 +15,7 @@
       --gold: #e6b84f;
       --coral: #ef865d;
       --sky: #a9d4e8;
+      --rose: #e8a6a0;
       --line: rgba(22, 26, 21, 0.14);
       --shadow: 0 24px 70px rgba(72, 54, 34, 0.16);
     }
@@ -25,87 +26,129 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(239, 134, 93, 0.28), transparent 28rem),
-        radial-gradient(circle at top right, rgba(169, 212, 232, 0.55), transparent 24rem),
+        radial-gradient(circle at top left, rgba(239, 134, 93, 0.26), transparent 28rem),
+        radial-gradient(circle at top right, rgba(169, 212, 232, 0.58), transparent 24rem),
         linear-gradient(135deg, #fffaf0 0%, #f2e7d1 100%);
       font-family: Georgia, "Times New Roman", serif;
     }
 
     .app {
-      width: min(1180px, calc(100% - 32px));
+      width: min(1220px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 48px 0 72px;
+      padding: 44px 0 72px;
+    }
+
+    .hero,
+    .panel,
+    .system-rule {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 248, 0.88);
+      box-shadow: var(--shadow);
     }
 
     .hero {
-      border: 1px solid var(--line);
-      border-radius: 34px;
-      background: rgba(255, 255, 248, 0.86);
-      box-shadow: var(--shadow);
-      padding: clamp(28px, 5vw, 56px);
-      overflow: hidden;
       position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: clamp(28px, 5vw, 54px);
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      right: -70px;
-      top: -90px;
+      right: -72px;
+      top: -92px;
       width: 260px;
       height: 260px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(230, 184, 79, 0.45), rgba(239, 134, 93, 0.2), transparent 70%);
+      background: radial-gradient(circle, rgba(230, 184, 79, 0.48), rgba(239, 134, 93, 0.22), transparent 70%);
     }
 
-    .eyebrow, .label {
-      margin: 0 0 12px;
+    .eyebrow,
+    .label,
+    th {
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-size: 0.76rem;
       font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow,
+    .label { margin: 0 0 12px; }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0 0 12px;
+      line-height: 0.98;
+      letter-spacing: -0.055em;
     }
 
     h1 {
-      margin: 0;
-      max-width: 850px;
-      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      max-width: 880px;
+      font-size: clamp(3.1rem, 8vw, 6.5rem);
       line-height: 0.88;
       letter-spacing: -0.07em;
     }
 
-    .hero p {
-      max-width: 840px;
+    h2 { font-size: clamp(2rem, 4vw, 3.15rem); }
+    h3 { font-size: 1.62rem; }
+
+    p {
       color: var(--muted);
-      font-size: clamp(1.15rem, 2vw, 1.55rem);
-      line-height: 1.45;
-      margin: 28px 0 0;
+      line-height: 1.5;
+      margin: 0;
     }
 
-    .nav {
+    .hero p:last-child {
+      max-width: 840px;
+      font-size: clamp(1.12rem, 2vw, 1.48rem);
+      margin-top: 24px;
+    }
+
+    .system-rule {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 28px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 18px 0 22px;
+      border-radius: 22px;
+      padding: 14px 18px;
     }
 
-    button, .button {
+    .system-rule strong { font-size: 1.05rem; }
+
+    .nav,
+    .filter-row,
+    .action-row,
+    .connector-grid,
+    .metrics,
+    .next-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav { margin: 22px 0; }
+
+    button,
+    .chip {
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255, 255, 248, 0.78);
+      background: rgba(255, 255, 248, 0.82);
       color: var(--ink);
-      padding: 13px 18px;
+      padding: 11px 15px;
       font: inherit;
       font-weight: 800;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
     }
 
-    button:hover, .button:hover { transform: translateY(-2px); }
-    button.active { background: var(--sage); color: #fffaf0; }
+    button:hover { transform: translateY(-2px); }
+    button.active,
+    .chip.active { background: var(--sage); color: #fffaf0; border-color: var(--sage); }
 
     .grid {
       display: grid;
@@ -115,58 +158,71 @@
 
     .panel {
       grid-column: span 12;
-      border: 1px solid var(--line);
       border-radius: 28px;
-      background: rgba(255, 255, 248, 0.88);
-      box-shadow: 0 16px 42px rgba(72, 54, 34, 0.1);
-      padding: 24px;
+      padding: 22px;
     }
 
+    .span-3 { grid-column: span 3; }
     .span-4 { grid-column: span 4; }
     .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
     .span-7 { grid-column: span 7; }
     .span-8 { grid-column: span 8; }
+    .span-9 { grid-column: span 9; }
 
-    h2, h3 { margin: 0 0 12px; line-height: 1; letter-spacing: -0.045em; }
-    h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
-    h3 { font-size: 1.8rem; }
-    p { color: var(--muted); line-height: 1.5; }
-
-    .metric-row {
+    .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
       margin-top: 18px;
     }
 
-    .metric {
+    .metric,
+    .item,
+    .connector,
+    .candidate-detail,
+    .draft,
+    .note {
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 18px;
-      background: rgba(255, 250, 240, 0.72);
+      border-radius: 20px;
+      background: rgba(255, 250, 240, 0.74);
+      padding: 16px;
     }
 
     .metric strong {
       display: block;
-      font-size: 2.4rem;
+      font-size: 2.1rem;
       line-height: 1;
       margin-top: 8px;
     }
 
-    .list {
+    .next-actions { margin-top: 16px; }
+    .next-actions button { background: #f8f4e9; }
+
+    .connector-grid {
       display: grid;
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 16px;
     }
 
-    .item {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: rgba(255, 255, 248, 0.8);
-      padding: 16px;
+    .connector {
+      border-left: 8px solid var(--sage);
+      min-height: 124px;
     }
 
-    .item strong { display: block; margin-bottom: 5px; }
+    .connector:nth-child(2) { border-left-color: var(--gold); }
+    .connector:nth-child(3) { border-left-color: var(--coral); }
+    .connector:nth-child(4) { border-left-color: var(--sky); }
+    .connector:nth-child(5) { border-left-color: var(--moss); }
+    .connector:nth-child(6) { border-left-color: var(--rose); }
+
+    .connector strong,
+    .item strong,
+    .candidate-detail strong,
+    .note strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -176,11 +232,16 @@
       background: rgba(47, 90, 70, 0.12);
       color: var(--sage);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
+
+    .pill.gold { background: rgba(230, 184, 79, 0.18); color: #7b5a08; }
+    .pill.coral { background: rgba(239, 134, 93, 0.18); color: #8b3d22; }
+    .pill.sky { background: rgba(169, 212, 232, 0.4); color: #245266; }
+    .pill.muted { background: rgba(101, 112, 103, 0.14); color: var(--muted); }
 
     table {
       width: 100%;
@@ -189,190 +250,462 @@
       border-radius: 18px;
     }
 
-    th, td {
+    th,
+    td {
       border-bottom: 1px solid var(--line);
-      padding: 14px;
+      padding: 13px;
       text-align: left;
       vertical-align: top;
     }
 
-    th {
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    tbody tr {
+      cursor: pointer;
+      transition: background 160ms ease;
     }
 
-    .source-card {
-      border-left: 8px solid var(--sage);
+    tbody tr:hover,
+    tbody tr.selected { background: rgba(169, 212, 232, 0.22); }
+    tbody tr.selected { outline: 2px solid rgba(47, 90, 70, 0.3); outline-offset: -2px; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
     }
 
-    .source-card:nth-child(2) { border-left-color: var(--gold); }
-    .source-card:nth-child(3) { border-left-color: var(--coral); }
-    .source-card:nth-child(4) { border-left-color: var(--sky); }
+    .action-row { margin-top: 16px; }
+    .action-row button { background: var(--sage); color: #fffaf0; }
+    .action-row button.secondary { background: #f8f4e9; color: var(--ink); }
 
     .draft {
       white-space: pre-wrap;
-      background: #f8f4e9;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
       line-height: 1.55;
       color: #243126;
+      min-height: 260px;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .hidden { display: none; }
 
-    @media (max-width: 820px) {
-      .span-4, .span-5, .span-7, .span-8 { grid-column: span 12; }
-      .metric-row { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 920px) {
+      .span-3,
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-8,
+      .span-9 { grid-column: span 12; }
+      .metrics,
+      .connector-grid,
+      .detail-grid { grid-template-columns: 1fr; }
       table { display: block; overflow-x: auto; }
+      .system-rule { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <main class="app">
     <section class="hero">
-      <p class="eyebrow">Human-approved agentic sourcing</p>
+      <p class="eyebrow">Sourcing layer for existing recruiting tools</p>
       <h1>Talent Scout</h1>
-      <p>Turn role context into a sharper source strategy, review inbound and outbound talent with evidence, and draft candidate-safe outreach without removing recruiter judgment.</p>
+      <p>Review inbound and outbound talent in one place, understand the evidence behind each recommendation, and approve candidate actions before anything leaves the system.</p>
+    </section>
+
+    <section class="system-rule" aria-label="System rule">
+      <strong>Talent Scout drafts and recommends. Humans approve candidate action.</strong>
+      <span class="pill">Human gate always on</span>
     </section>
 
     <nav class="nav" aria-label="Prototype sections">
       <button class="active" data-view="command">Command Center</button>
-      <button data-view="icp">Ideal Candidate Profile</button>
+      <button data-view="queue">Talent Review Queue</button>
       <button data-view="sources">Source Mix</button>
-      <button data-view="inbound">Inbound Queue</button>
-      <button data-view="review">Candidate Review</button>
       <button data-view="outreach">Outreach Draft</button>
       <button data-view="learning">Learning Loop</button>
     </nav>
 
     <section id="command" class="view grid">
       <article class="panel span-8">
-        <p class="label">Current demo role</p>
+        <p class="label">Current role</p>
         <h2>Applied AI Engineer</h2>
-        <p>Build AI workflow systems with customers, translate ambiguous business problems into technical plans, and ship production-grade prototypes with measurable outcomes.</p>
-        <div class="metric-row">
-          <div class="metric"><span class="label">Approved ICP</span><strong>1</strong></div>
-          <div class="metric"><span class="label">Review Queue</span><strong>7</strong></div>
-          <div class="metric"><span class="label">Inbound</span><strong>4</strong></div>
-          <div class="metric"><span class="label">Draft Ready</span><strong>2</strong></div>
+        <p>Customer-facing AI systems role focused on turning ambiguous business problems into production workflow tools.</p>
+        <div class="metrics" id="metrics"></div>
+      </article>
+
+      <article class="panel span-4">
+        <p class="label">Next best actions</p>
+        <h3>Work the queue</h3>
+        <div class="next-actions">
+          <button data-jump="queue" data-filter="Needs Review">Review candidates</button>
+          <button data-jump="outreach">Edit draft</button>
+          <button data-jump="learning">Update learning log</button>
         </div>
       </article>
-      <article class="panel span-4">
-        <p class="label">Human gate</p>
-        <h3>Recruiter approval before action</h3>
-        <p>The agent can research, rank, summarize, and draft. Candidate contact, routing, rejection, and booking stay human-approved in v1.</p>
+
+      <article class="panel span-12">
+        <p class="label">Connector status</p>
+        <h2>Sits on top of existing tools</h2>
+        <div class="connector-grid" id="connectorStatus"></div>
       </article>
-      <article class="panel span-4 item source-card">
-        <h3>Outbound</h3>
-        <p>ATS rediscovery, LinkedIn Recruiter, GitHub, Reddit, and public communities.</p>
+
+      <article class="panel span-7">
+        <p class="label">Active approval queue</p>
+        <h2>Needs recruiter decision</h2>
+        <div id="approvalQueue"></div>
       </article>
-      <article class="panel span-4 item source-card">
-        <h3>Inbound</h3>
-        <p>Applicant review, routing, escalation, nurture, and candidate-safe next steps.</p>
-      </article>
-      <article class="panel span-4 item source-card">
-        <h3>Learning</h3>
-        <p>Recruiter feedback, HM calibration, replies, interviews, and outcomes sharpen future runs.</p>
+
+      <article class="panel span-5">
+        <p class="label">Selected candidate</p>
+        <div id="commandDetail" class="candidate-detail"></div>
       </article>
     </section>
 
-    <section id="icp" class="view grid hidden">
-      <article class="panel span-7">
-        <p class="label">Approved ICP</p>
-        <h2>Evidence over vibes</h2>
-        <div class="list">
-          <div class="item"><strong>Must-have evidence</strong>Production AI or ML systems, customer-facing ambiguity, strong Python or backend engineering, clear ownership examples.</div>
-          <div class="item"><strong>Strong adjacent backgrounds</strong>Solutions engineering, forward deployed engineering, applied ML, platform engineering, technical consulting.</div>
-          <div class="item"><strong>False positives</strong>Prototype-only AI work, pure research without deployment, strong titles with unclear scope, generic automation claims.</div>
-        </div>
+    <section id="queue" class="view grid hidden">
+      <article class="panel span-12">
+        <p class="label">Talent Review Queue</p>
+        <h2>Inbound, outbound, and ATS rediscovery in one queue</h2>
+        <div class="filter-row" id="filters"></div>
       </article>
-      <article class="panel span-5">
-        <p class="label">Approval questions</p>
-        <h3>Before sourcing starts</h3>
-        <div class="list">
-          <div class="item">What tradeoff matters most: AI depth, customer ownership, or production engineering?</div>
-          <div class="item">Which backgrounds should be treated as adjacent but not primary?</div>
-          <div class="item">What is the hard no that the agent should filter out?</div>
+
+      <article class="panel span-8">
+        <table>
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Source</th>
+              <th>Evidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="candidateRows"></tbody>
+        </table>
+      </article>
+
+      <article class="panel span-4">
+        <p class="label">Scout reasoning</p>
+        <div id="candidateDetail" class="candidate-detail"></div>
+        <div class="action-row">
+          <button data-action="Approved">Approve</button>
+          <button data-action="Nurture" class="secondary">Nurture</button>
+          <button data-action="Needs HM Review" class="secondary">HM Review</button>
+          <button data-action="Do Not Contact" class="secondary">Do Not Contact</button>
         </div>
       </article>
     </section>
 
     <section id="sources" class="view grid hidden">
-      <article class="panel"><p class="label">Source Mix</p><h2>Search where signal already exists</h2></article>
-      <article class="panel span-4 source-card"><h3>ATS</h3><p>Past applicants, silver medalists, referrals, nurture pools, and previous screens.</p><span class="pill">Rediscovery first</span></article>
-      <article class="panel span-4 source-card"><h3>LinkedIn Recruiter</h3><p>Search projects, saved profiles, profile context, and recruiter-approved InMail drafts.</p><span class="pill">Approval required</span></article>
-      <article class="panel span-4 source-card"><h3>GitHub + Reddit</h3><p>Public technical and community signals, interpreted carefully and never as the whole picture.</p><span class="pill">Context only</span></article>
-    </section>
-
-    <section id="inbound" class="view grid hidden">
-      <article class="panel"><p class="label">Inbound Applicant Queue</p><h2>Do not let good applicants disappear</h2></article>
-      <article class="panel">
-        <table>
-          <thead><tr><th>Applicant</th><th>Bucket</th><th>Evidence</th><th>Next Step</th></tr></thead>
-          <tbody>
-            <tr><td>Maya Rivera</td><td><span class="pill">High-priority review</span></td><td>Applied AI systems, customer-facing deployment, strong Python.</td><td>Recruiter screen this week.</td></tr>
-            <tr><td>Jordan Lee</td><td><span class="pill">Adjacent role</span></td><td>Strong solutions background, lighter production coding signal.</td><td>Route to Solutions Engineer search.</td></tr>
-            <tr><td>Sam Patel</td><td><span class="pill">Nurture</span></td><td>Good ML foundation, current scope appears junior for this search.</td><td>Add to nurture with growth-role note.</td></tr>
-            <tr><td>Taylor Chen</td><td><span class="pill">Decline draft</span></td><td>No evidence of required production engineering scope.</td><td>Recruiter reviews decline message.</td></tr>
-          </tbody>
-        </table>
-      </article>
-    </section>
-
-    <section id="review" class="view grid hidden">
-      <article class="panel"><p class="label">Candidate Review Queue</p><h2>Approve talent before engagement</h2></article>
-      <article class="panel">
-        <table>
-          <thead><tr><th>Candidate</th><th>Source</th><th>Fit Evidence</th><th>Risk / Gap</th><th>Recommended Action</th></tr></thead>
-          <tbody>
-            <tr><td>Avery Stone</td><td>ATS rediscovery</td><td>Former finalist for platform role; recent AI workflow project.</td><td>Confirm customer-facing interest.</td><td><span class="pill">Approved to contact</span></td></tr>
-            <tr><td>Nora Kim</td><td>GitHub</td><td>Public agent tooling project with strong backend architecture.</td><td>Level unclear from public profile.</td><td><span class="pill">Needs review</span></td></tr>
-            <tr><td>Eli Brooks</td><td>LinkedIn Recruiter</td><td>Forward deployed AI work with enterprise customers.</td><td>May be above compensation band.</td><td><span class="pill">Draft ready</span></td></tr>
-          </tbody>
-        </table>
+      <article class="panel span-12">
+        <p class="label">Source Mix</p>
+        <h2>Operational view, not another connector spec</h2>
+        <p>Use this view to see which systems are active for the current search and what each source is contributing.</p>
+        <div class="connector-grid" id="sourceCards"></div>
       </article>
     </section>
 
     <section id="outreach" class="view grid hidden">
       <article class="panel span-5">
-        <p class="label">Approved candidate</p>
-        <h2>Avery Stone</h2>
-        <p>Outreach angle: connect their AI workflow systems experience to a role where they can own customer problems end to end.</p>
-        <span class="pill">Recruiter review required</span>
+        <p class="label">Candidate context</p>
+        <div id="outreachContext" class="candidate-detail"></div>
       </article>
       <article class="panel span-7">
-        <p class="label">Draft</p>
-        <div class="draft">Hi Avery,
-
-I came across your background while revisiting strong platform candidates for an Applied AI Engineer search. Your recent work around AI workflow systems stood out because this role needs someone who can move between customer ambiguity, technical architecture, and production execution.
-
-The team is looking for someone who wants more ownership across problem definition, build, and deployment. If that kind of scope is interesting, would you be open to a quick intro?</div>
+        <p class="label">Recruiter-approved draft required</p>
+        <div id="draft" class="draft"></div>
       </article>
     </section>
 
     <section id="learning" class="view grid hidden">
-      <article class="panel"><p class="label">Learning Loop</p><h2>The agent gets sharper through feedback</h2></article>
-      <article class="panel span-4"><h3>Recruiter feedback</h3><p>Approval and rejection decisions refine the ICP, false positives, and review queue quality.</p></article>
-      <article class="panel span-4"><h3>Hiring manager signal</h3><p>Calibration and interview outcomes improve the definition of strong-fit evidence.</p></article>
-      <article class="panel span-4"><h3>Candidate outcomes</h3><p>Replies, screens, declines, and pass-through rates improve outreach angles and source mix.</p></article>
+      <article class="panel span-12">
+        <p class="label">Learning Loop</p>
+        <h2>Feedback that makes the next sourcing run sharper</h2>
+        <p>Learning notes update from recruiter decisions and candidate outcomes. They should inform the next ICP, not silently change the hiring bar.</p>
+      </article>
+      <article class="panel span-6">
+        <p class="label">Current run learnings</p>
+        <div id="learningNotes" class="note-list"></div>
+      </article>
+      <article class="panel span-6">
+        <p class="label">Next experiment</p>
+        <div class="note">
+          <strong>Test adjacent solutions backgrounds</strong>
+          Compare reply and screen-pass rates for candidates with customer-facing AI deployment experience against candidates with deeper ML infra but less customer scope.
+        </div>
+      </article>
     </section>
   </main>
 
   <script>
+    const candidates = [
+      {
+        id: 'avery',
+        name: 'Avery Stone',
+        role: 'Senior Platform Engineer',
+        source: 'ATS Rediscovery',
+        group: 'ATS Rediscovery',
+        status: 'Approved',
+        evidence: 'Former finalist for a platform role; recent AI workflow system with production ownership.',
+        risk: 'Confirm customer-facing interest before positioning the role.',
+        action: 'Draft personalized re-engagement outreach.',
+        angle: 'Connect prior platform strength to owning AI workflow systems with customers.',
+        learning: 'Past finalists are high-signal when the new role has a clearer customer-facing angle.'
+      },
+      {
+        id: 'maya',
+        name: 'Maya Rivera',
+        role: 'Applied ML Engineer',
+        source: 'Inbound Applicant',
+        group: 'Inbound',
+        status: 'Needs Review',
+        evidence: 'Production AI systems, customer-facing deployment, and strong Python backend scope.',
+        risk: 'Validate seniority and ownership depth in recruiter screen.',
+        action: 'Prioritize for recruiter review this week.',
+        angle: 'Acknowledge applied AI deployment experience and direct line to customer impact.',
+        learning: 'Inbound candidates with deployment evidence should be reviewed before net-new sourcing expands.'
+      },
+      {
+        id: 'nora',
+        name: 'Nora Kim',
+        role: 'Open Source Builder',
+        source: 'GitHub',
+        group: 'Outbound',
+        status: 'Needs Review',
+        evidence: 'Public agent tooling project shows backend architecture and product-minded implementation.',
+        risk: 'Level and enterprise-customer exposure are unclear from public context.',
+        action: 'Recruiter reviews before outreach; avoid overclaiming fit.',
+        angle: 'Reference the public tooling project and ask about interest in customer-facing AI systems.',
+        learning: 'GitHub signal is useful for technical curiosity but needs calibration against scope and level.'
+      },
+      {
+        id: 'eli',
+        name: 'Eli Brooks',
+        role: 'Forward Deployed Engineer',
+        source: 'LinkedIn Recruiter',
+        group: 'Outbound',
+        status: 'Draft Ready',
+        evidence: 'Forward deployed AI work with enterprise customers and strong ambiguous-problem ownership.',
+        risk: 'May be above compensation band; confirm motivations before moving fast.',
+        action: 'Use concise outreach focused on ownership and speed of impact.',
+        angle: 'Position the role around end-to-end ownership, enterprise AI adoption, and fast customer outcomes.',
+        learning: 'FDE profiles convert best when outreach is direct about scope, ambiguity, and customer impact.'
+      },
+      {
+        id: 'jordan',
+        name: 'Jordan Lee',
+        role: 'Solutions Engineer',
+        source: 'Inbound Applicant',
+        group: 'Inbound',
+        status: 'Nurture',
+        evidence: 'Strong solutions background and AI customer enablement experience.',
+        risk: 'Lighter production coding signal for this specific engineering search.',
+        action: 'Route to adjacent Solutions Engineer search and nurture for future hybrid roles.',
+        angle: 'Keep the relationship warm and point to better-fit customer-facing technical roles.',
+        learning: 'Adjacent-fit candidates should not be lost; routing quality is part of sourcing quality.'
+      },
+      {
+        id: 'sam',
+        name: 'Sam Patel',
+        role: 'ML Engineer',
+        source: 'ATS Rediscovery',
+        group: 'ATS Rediscovery',
+        status: 'Do Not Contact',
+        evidence: 'Good ML foundation and previous screen notes show potential for future roles.',
+        risk: 'Current scope appears too junior for this search.',
+        action: 'Do not contact for this role; add learning note for future growth-level searches.',
+        angle: 'No outreach for current search.',
+        learning: 'Strong fundamentals without ownership scope should be kept out of senior AI searches.'
+      }
+    ];
+
+    const connectors = [
+      { name: 'ATS', status: 'Connected', detail: 'Inbound, silver medalists, referrals, nurture pools', count: 3 },
+      { name: 'LinkedIn Recruiter', status: 'Pending approval', detail: 'Saved profiles, search projects, InMail drafting', count: 1 },
+      { name: 'GitHub', status: 'Public signal', detail: 'Projects, repos, implementation evidence', count: 1 },
+      { name: 'Reddit', status: 'Research only', detail: 'Market mapping and public community signal', count: 0 },
+      { name: 'Email', status: 'Draft mode', detail: 'Outreach and follow-up drafts only', count: 2 },
+      { name: 'Slack', status: 'Update ready', detail: 'Approval requests and sourcing summaries', count: 2 }
+    ];
+
+    const filters = ['All', 'Inbound', 'Outbound', 'ATS Rediscovery', 'Approved', 'Needs Review', 'Nurture'];
+    let activeView = 'command';
+    let activeFilter = 'All';
+    let selectedId = 'avery';
+
     const buttons = Array.from(document.querySelectorAll('[data-view]'));
     const views = Array.from(document.querySelectorAll('.view'));
 
+    function selectedCandidate() {
+      return candidates.find((candidate) => candidate.id === selectedId) || candidates[0];
+    }
+
+    function visibleCandidates() {
+      if (activeFilter === 'All') return candidates;
+      return candidates.filter((candidate) => candidate.group === activeFilter || candidate.status === activeFilter);
+    }
+
+    function badgeClass(status) {
+      if (status === 'Approved') return 'pill';
+      if (status === 'Needs Review') return 'pill gold';
+      if (status === 'Draft Ready') return 'pill sky';
+      if (status === 'Do Not Contact') return 'pill muted';
+      return 'pill coral';
+    }
+
+    function switchView(view) {
+      activeView = view;
+      buttons.forEach((item) => item.classList.toggle('active', item.dataset.view === view));
+      views.forEach((section) => section.classList.toggle('hidden', section.id !== view));
+    }
+
+    function renderMetrics() {
+      const metrics = [
+        ['Total queue', candidates.length],
+        ['Needs review', candidates.filter((candidate) => candidate.status === 'Needs Review').length],
+        ['Draft ready', candidates.filter((candidate) => candidate.status === 'Draft Ready' || candidate.status === 'Approved').length],
+        ['Nurture / route', candidates.filter((candidate) => candidate.status === 'Nurture').length]
+      ];
+
+      document.querySelector('#metrics').innerHTML = metrics.map(([label, value]) => `
+        <div class="metric"><span class="label">${label}</span><strong>${value}</strong></div>
+      `).join('');
+    }
+
+    function renderConnectors(target = '#connectorStatus') {
+      document.querySelector(target).innerHTML = connectors.map((connector) => `
+        <div class="connector">
+          <span class="pill">${connector.status}</span>
+          <strong>${connector.name}</strong>
+          <p>${connector.detail}</p>
+          <p class="label">${connector.count} active signals</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFilters() {
+      document.querySelector('#filters').innerHTML = filters.map((filter) => `
+        <button class="chip ${filter === activeFilter ? 'active' : ''}" data-filter="${filter}">${filter}</button>
+      `).join('');
+    }
+
+    function renderQueue() {
+      const rows = visibleCandidates();
+      document.querySelector('#candidateRows').innerHTML = rows.map((candidate) => `
+        <tr data-candidate="${candidate.id}" class="${candidate.id === selectedId ? 'selected' : ''}">
+          <td><strong>${candidate.name}</strong><br><span class="label">${candidate.role}</span></td>
+          <td>${candidate.source}</td>
+          <td>${candidate.evidence}</td>
+          <td><span class="${badgeClass(candidate.status)}">${candidate.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.querySelector('#approvalQueue').innerHTML = candidates
+        .filter((candidate) => ['Needs Review', 'Draft Ready', 'Approved'].includes(candidate.status))
+        .map((candidate) => `
+          <div class="item" data-candidate="${candidate.id}">
+            <strong>${candidate.name}</strong>
+            <p>${candidate.action}</p>
+            <span class="${badgeClass(candidate.status)}">${candidate.status}</span>
+          </div>
+        `).join('');
+    }
+
+    function renderCandidateDetail() {
+      const candidate = selectedCandidate();
+      const detail = `
+        <h3>${candidate.name}</h3>
+        <span class="${badgeClass(candidate.status)}">${candidate.status}</span>
+        <div class="detail-grid">
+          <div><strong>Source</strong><p>${candidate.source}</p></div>
+          <div><strong>Role signal</strong><p>${candidate.role}</p></div>
+          <div><strong>Strongest evidence</strong><p>${candidate.evidence}</p></div>
+          <div><strong>Risk / gap</strong><p>${candidate.risk}</p></div>
+        </div>
+        <div class="item" style="margin-top: 12px;"><strong>Recommended action</strong><p>${candidate.action}</p></div>
+      `;
+
+      document.querySelector('#candidateDetail').innerHTML = detail;
+      document.querySelector('#commandDetail').innerHTML = detail;
+      document.querySelector('#outreachContext').innerHTML = `
+        <h3>${candidate.name}</h3>
+        <span class="${badgeClass(candidate.status)}">${candidate.status}</span>
+        <div class="item" style="margin-top: 12px;"><strong>Outreach angle</strong><p>${candidate.angle}</p></div>
+        <div class="item" style="margin-top: 12px;"><strong>Approval reminder</strong><p>No candidate-facing action sends without recruiter approval.</p></div>
+      `;
+      document.querySelector('#draft').textContent = buildDraft(candidate);
+    }
+
+    function buildDraft(candidate) {
+      if (candidate.status === 'Do Not Contact') {
+        return `${candidate.name} is marked Do Not Contact for this search. Talent Scout should not generate outbound copy for this candidate.`;
+      }
+
+      if (candidate.status === 'Nurture') {
+        return `Hi ${candidate.name.split(' ')[0]},\n\nI came across your background while reviewing talent for a current Applied AI Engineer search. This specific role may not be the cleanest match today, but your ${candidate.role.toLowerCase()} experience looks relevant for customer-facing technical roles we may support next.\n\nWould it be alright if I kept you in mind for a better-fit opportunity?`;
+      }
+
+      return `Hi ${candidate.name.split(' ')[0]},\n\nI came across your background while reviewing candidates for an Applied AI Engineer search. Your ${candidate.evidence.charAt(0).toLowerCase() + candidate.evidence.slice(1)}\n\nThe role is focused on owning ambiguous customer problems, designing AI workflow systems, and turning prototypes into production outcomes. If that kind of scope is interesting, would you be open to a quick intro?`;
+    }
+
+    function renderLearning() {
+      const candidate = selectedCandidate();
+      const notes = [
+        ['Selected candidate signal', candidate.learning],
+        ['Calibration update', `${candidate.name} is currently marked ${candidate.status}. Use this decision to refine the next ICP review.`],
+        ['Source mix insight', `${candidate.source} is contributing ${candidates.filter((item) => item.source === candidate.source).length} candidate signal(s) in this demo search.`]
+      ];
+
+      document.querySelector('#learningNotes').innerHTML = notes.map(([title, body]) => `
+        <div class="note"><strong>${title}</strong><p>${body}</p></div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderMetrics();
+      renderConnectors('#connectorStatus');
+      renderConnectors('#sourceCards');
+      renderFilters();
+      renderQueue();
+      renderCandidateDetail();
+      renderLearning();
+    }
+
     buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const target = button.dataset.view;
-        buttons.forEach((item) => item.classList.toggle('active', item === button));
-        views.forEach((view) => view.classList.toggle('hidden', view.id !== target));
-      });
+      button.addEventListener('click', () => switchView(button.dataset.view));
     });
+
+    document.addEventListener('click', (event) => {
+      const filterButton = event.target.closest('[data-filter]');
+      const candidateRow = event.target.closest('[data-candidate]');
+      const actionButton = event.target.closest('[data-action]');
+      const jumpButton = event.target.closest('[data-jump]');
+
+      if (filterButton) {
+        activeFilter = filterButton.dataset.filter;
+        renderAll();
+      }
+
+      if (candidateRow) {
+        selectedId = candidateRow.dataset.candidate;
+        renderAll();
+      }
+
+      if (actionButton) {
+        selectedCandidate().status = actionButton.dataset.action;
+        renderAll();
+      }
+
+      if (jumpButton) {
+        if (jumpButton.dataset.filter) activeFilter = jumpButton.dataset.filter;
+        switchView(jumpButton.dataset.jump);
+        renderAll();
+      }
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
