@@ -1,0 +1,26 @@
+# Local system files
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private exports and candidate data
+local-data/
+private/
+exports/
+ats-exports/
+candidate-exports/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+
+# Runtime caches
+.cache/
+.tmp/
+tmp/
+node_modules/
